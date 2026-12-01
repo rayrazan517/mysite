@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GIS空间分析 · 课程复习知识树提纲</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Cdefs%3E%3CradialGradient%20id='g'%3E%3Cstop%20offset='0'%20stop-color='%23fff8e2'/%3E%3Cstop%20offset='1'%20stop-color='%23e9b45d'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpolygon%20points='50,5%2061,38%2095,38%2068,58%2078,93%2050,72%2022,93%2032,58%205,38%2039,38'%20fill='url(%23g)'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-hover: #f0f5ff;
+    --border: #dce4f0;
+    --line: #b8c7e0;
+    --text: #1e293b;
+    --muted: #64748b;
+    --primary: #1d4ed8;
+    --primary-soft: #dbeafe;
+    --tag-term-bg: #e0f2fe;
+    --tag-term-fg: #0369a1;
+    --tag-qa-bg: #fef3c7;
+    --tag-qa-fg: #b45309;
+    --tag-calc-bg: #dcfce7;
+    --tag-calc-fg: #15803d;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+  }
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+  }
+  .brand h1 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .brand p {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .search-box {
+    position: relative;
+  }
+  .search-box input {
+    width: 240px;
+    padding: 7px 12px 7px 32px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .search-box input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+  }
+  .search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 13px;
+    pointer-events: none;
+  }
+  .btn-group {
+    display: inline-flex;
+    background: #eef2f8;
+    padding: 3px;
+    border-radius: 8px;
+    gap: 2px;
+  }
+  button {
+    border: none;
+    background: transparent;
+    color: #334155;
+    padding: 5px 11px;
+    font-size: 12.5px;
+    font-family: inherit;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  button:hover { background: rgba(255,255,255,0.65); color: #0f172a; }
+  button.active {
+    background: #fff;
+    color: var(--primary);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+  }
+  .btn-outline {
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 6px 11px;
+    border-radius: 8px;
+  }
+  .btn-outline:hover { background: var(--surface-hover); border-color: #cbd5e1; }
+
+  .progress-bar-wrap {
+    max-width: 1600px;
+    margin: 10px auto 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .progress-track {
+    flex: 1;
+    height: 7px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2563eb, #10b981);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+
+  /* Main workspace */
+  main {
+    flex: 1;
+    padding: 22px 24px 48px;
+    max-width: 1600px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-left: 5px;
+    vertical-align: middle;
+  }
+  .badge-term { background: var(--tag-term-bg); color: var(--tag-term-fg); }
+  .badge-qa   { background: var(--tag-qa-bg);   color: var(--tag-qa-fg); }
+  .badge-calc { background: var(--tag-calc-bg); color: var(--tag-calc-fg); }
+
+  mark {
+    background: #fde047;
+    color: #0f172a;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+
+  /* ================= VIEW 1: MINDMAP HORIZONTAL KNOWLEDGE TREE ================= */
+  .mindmap-canvas {
+    overflow-x: auto;
+    padding: 16px 8px 32px;
+  }
+  .mm-tree, .mm-tree ul, .mm-tree li {
+    list-style: none;
+    position: relative;
+  }
+  .mm-tree {
+    display: inline-flex;
+    align-items: center;
+    min-width: 100%;
+  }
+  .mm-node-row {
+    display: flex;
+    align-items: center;
+  }
+  .mm-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    padding: 7px 13px;
+    box-shadow: var(--shadow);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    max-width: 440px;
+    transition: transform 0.12s, border-color 0.15s, background 0.15s;
+    cursor: pointer;
+    user-select: none;
+  }
+  .mm-card:hover {
+    border-color: #93c5fd;
+    background: var(--surface-hover);
+  }
+  .mm-root > .mm-node-row > .mm-card {
+    background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+    color: #fff;
+    border: none;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 12px 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(29, 78, 216, 0.28);
+  }
+  .mm-level-1 > .mm-node-row > .mm-card {
+    border-left: 4px solid var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+    color: #0f172a;
+    background: #f8faff;
+  }
+  .mm-level-2 > .mm-node-row > .mm-card {
+    font-weight: 600;
+    font-size: 13px;
+    color: #1e293b;
+  }
+  .mm-level-3 > .mm-node-row > .mm-card,
+  .mm-level-4 > .mm-node-row > .mm-card {
+    font-size: 12.5px;
+    padding: 5px 11px;
+    color: #334155;
+    box-shadow: none;
+  }
+  .mm-card.done-card {
+    opacity: 0.68;
+    border-color: #86efac;
+    background: #f0fdf4;
+  }
+  .mm-toggle {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .mm-root > .mm-node-row > .mm-card .mm-toggle {
+    background: rgba(255,255,255,0.25);
+    color: #fff;
+  }
+  .mm-children {
+    padding-left: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .mm-children.collapsed { display: none; }
+  /* Horizontal & vertical tree connector lines */
+  .mm-children::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 14px;
+    height: 1.5px;
+    background: var(--line);
+  }
+  .mm-children > li {
+    padding: 4px 0 4px 14px;
+  }
+  .mm-children > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1.5px;
+    background: var(--line);
+  }
+  .mm-children > li:first-child::before { top: 50%; }
+  .mm-children > li:last-child::before  { bottom: 50%; }
+  .mm-children > li:only-child::before  { display: none; }
+  .mm-children > li::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 14px;
+    height: 1.5px;
+    background: var(--line);
+  }
+
+  /* ================= VIEW 2: STRUCTURED OUTLINE TREE CARDS ================= */
+  .outline-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+    gap: 16px;
+  }
+  .chap-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .chap-header {
+    padding: 13px 16px;
+    background: linear-gradient(90deg, #f8faff, #ffffff);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+  .chap-header h2 {
+    font-size: 15px;
+    color: #0f2b5c;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .chap-body {
+    padding: 10px 16px 14px;
+  }
+  .chap-body.collapsed { display: none; }
+  .ol-list {
+    list-style: none;
+    padding-left: 16px;
+    border-left: 1.5px dashed #cbd5e1;
+    margin-left: 7px;
+  }
+  .chap-body > .ol-list {
+    border-left: none;
+    padding-left: 0;
+    margin-left: 0;
+  }
+  .ol-item { margin: 5px 0; }
+  .ol-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 3px 6px;
+    border-radius: 6px;
+  }
+  .ol-row:hover { background: #f1f5f9; }
+  .ol-row input[type="checkbox"] {
+    margin-top: 4px;
+    accent-color: #16a34a;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .ol-label {
+    font-size: 13px;
+    flex: 1;
+    cursor: pointer;
+  }
+  .ol-sec-title { font-weight: 700; color: #1e293b; font-size: 13.5px; }
+  .ol-done { text-decoration: line-through; color: #94a3b8; }
+  .ol-detail {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .hidden-view { display: none !important; }
+  @media (max-width: 700px) {
+    .outline-grid { grid-template-columns: 1fr; }
+    .search-box input { width: 170px; }
+  }
+  .back-row {
+    max-width: 1600px;
+    margin: 0 auto 10px;
+  }
+  .back-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 12.5px;
+    text-decoration: none;
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .back-home:hover,
+  .back-home:focus-visible {
+    color: var(--primary);
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="back-row">
+    <a class="back-home" href="./index.html">← 返回首页</a>
+  </div>
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-badge">GIS</div>
+      <div>
+        <h1>GIS空间分析 · 全课程复习知识树提纲</h1>
+        <p>覆盖全部 11 章（15 份课件）知识脉络 · 点击节点展开/折叠 · 勾选框自动保存复习进度</p>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="搜索概念、模型或方法..." />
+      </div>
+      <div class="btn-group" id="viewSwitch">
+        <button class="active" data-view="mindmap">🌿 横向知识树</button>
+        <button data-view="outline">📋 分章大纲树（可打卡）</button>
+      </div>
+      <div class="btn-group" id="typeFilter">
+        <button class="active" data-tag="all">全部</button>
+        <button data-tag="term">名词解释</button>
+        <button data-tag="qa">简答辨析</button>
+        <button data-tag="calc">计算模型</button>
+      </div>
+      <button class="btn-outline" id="btnExpandAll">全部展开</button>
+      <button class="btn-outline" id="btnCollapseChap">折叠到章</button>
+    </div>
+  </div>
+  <div class="progress-bar-wrap">
+    <span id="progressText">复习打卡进度：0 / 0（0%）</span>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <button id="btnResetCheck" style="font-size:11.5px;color:#64748b;padding:2px 6px;">重置打卡</button>
+  </div>
+</header>
+
+<main>
+  <div id="mindmapView" class="mindmap-canvas"></div>
+  <div id="outlineView" class="outline-grid hidden-view"></div>
+</main>
+
+<script>
+const TREE_DATA = {
+  id: "root",
+  title: "GIS空间分析 知识体系",
+  children: [
+    {
+      id: "ch1",
+      title: "第1章 GIS空间分析概论",
+      children: [
+        {
+          id: "ch1-1", title: "计量地理学的形成与发展", tags: ["qa"],
+          children: [
+            { id: "ch1-1-1", title: "地理学三阶段：古代（记载）→ 近代（归纳与解释描述）→ 现代（定性定量结合、解释机制与预测）", tags: ["qa"] },
+            { id: "ch1-1-2", title: "近代地理学三传统三学派：生态/环境学派（拉采儿）｜描述/区域学派（赫特纳、哈特向）｜综合/景观学派（索尔）", tags: ["qa"] },
+            { id: "ch1-1-3", title: "计量运动萌芽：1953 舍弗尔《地理学中的例外论》批判“地域独特主义”，倡导探索普遍法则", tags: ["term", "qa"] },
+            { id: "ch1-1-4", title: "美国早期三学派：衣阿华经济派｜威斯康星统计派｜普林斯顿社会物理学派（引力/位势模型）；英国剑桥学派", tags: ["qa"] },
+            { id: "ch1-1-5", title: "四个发展阶段：简单统计（50末）→ 多元统计+计算机（60末）→ 系统论/运筹/分形+GIS（70末）→ 计算地理学（90初至今，Openshaw）", tags: ["term", "qa"] },
+            { id: "ch1-1-6", title: "中国计量地理发展：50年代末引入运筹学 → 80年代初列为专业课并出版首批教材 → 与系统科学及GIS深度融合", tags: ["qa"] }
+          ]
+        },
+        {
+          id: "ch1-2", title: "空间数据分析概念与进展", tags: ["term", "qa"],
+          children: [
+            { id: "ch1-2-1", title: "四个概念层次：空间数据操作 → 探索性空间数据分析(ESDA) → 空间统计分析 → 空间建模", tags: ["term", "qa"] },
+            { id: "ch1-2-2", title: "2000年前里程碑：Tobler第一定律、Clifford空间自相关、Ripley K函数、Openshaw MAUP、Anselin LISA、空间计量经济学", tags: ["term", "qa"] },
+            { id: "ch1-2-3", title: "2000年后四大推动力：GIS数据革命、海量多维数据环境、高性能计算、深度学习/遗传算法等智能工具", tags: ["qa"] }
+          ]
+        },
+        {
+          id: "ch1-3", title: "空间数据性质、研究内容与GIScience", tags: ["term", "qa"],
+          children: [
+            { id: "ch1-3-1", title: "世界观表达：离散型空间数据（实体世界观，点/线/面矢量）vs 连续型空间数据（场世界观，栅格）", tags: ["term", "qa"] },
+            { id: "ch1-3-2", title: "核心性质：空间相关性、空间异质性、尺度与方向效应；平稳过程与各向同性；可变面积单元问题(MAUP)", tags: ["term", "qa"] },
+            { id: "ch1-3-3", title: "一阶效应（大尺度全局均值趋势）vs 二阶效应（空间依赖引起的局部趋同偏差）", tags: ["term", "qa"] },
+            { id: "ch1-3-4", title: "按数据类型方法体系：点模式（QA/KDE/NNI/K/G）｜面数据（Moran/Geary/空间回归/GWR）｜连续地统计数据（IDW/TIN/克立格）", tags: ["qa"] },
+            { id: "ch1-3-5", title: "地理信息科学经典议题：Goodchild 8大主题、NCGIA 5大主题、NSF三角形3领域、UCGIS 10大优先方向", tags: ["qa"] }
+          ]
+        }
+      ]
+    },
+    {
+      id: "ch2",
+      title: "第2章 地理数据采集及预处理",
+      children: [
+        {
+          id: "ch2-1", title: "地理数据类型与计量尺度", tags: ["term", "qa"],
+          children: [
+            { id: "ch2-1-1", title: "空间数据几何实体及组合：点、线、面 → 网络(点+线)、地域类型(点+面)、地带(线+面)、区域(点+线+面)", tags: ["term"] },
+            { id: "ch2-1-2", title: "列名尺度（定类：平行分类，满足穷尽性与互斥性，仅 =/≠）", tags: ["term", "qa"] },
+            { id: "ch2-1-3", title: "顺序尺度（定序：可比等级大小顺序，不可四则运算）", tags: ["term", "qa"] },
+            { id: "ch2-1-4", title: "间隔尺度（定距：相等间距可加减，“0”表相对水平而非不存在，不可算比值）", tags: ["term", "qa"] },
+            { id: "ch2-1-5", title: "比例尺度（定比：具绝对零点，可加减乘除计算比值）", tags: ["term", "qa"] }
+          ]
+        },
+        {
+          id: "ch2-2", title: "地理数据的五大陷阱与四大特征", tags: ["term", "qa"],
+          children: [
+            { id: "ch2-2-1", title: "五大陷阱：①空间自相关 ②可变面元问题(MAUP：聚合效应+区划效应) ③生态谬误 ④尺度效应 ⑤空间非均质性与边界效应", tags: ["term", "qa"] },
+            { id: "ch2-2-2", title: "四大基本特征：①数量化/形式化/逻辑化 ②不确定性 ③时空尺度 ④多维性（地理数据立方体与时空立方体）", tags: ["term", "qa"] },
+            { id: "ch2-2-3", title: "采集与处理：9大渠道来源、完备可靠与去伪存真原则；数学方法+GIS+地理计算学三大支撑", tags: ["qa"] }
+          ]
+        },
+        {
+          id: "ch2-3", title: "地理数据统计整理与特征参数", tags: ["term", "calc"],
+          children: [
+            { id: "ch2-3-1", title: "统计整理三步骤：统计分组 → 频数/频率/向上向下累计频数表 → 频数直方图与折线曲线图", tags: ["calc"] },
+            { id: "ch2-3-2", title: "一般水平指标：未分组与分组平均值、中位数 Me（含分组上下限公式）、众数 M0（含分组邻组频数差公式）", tags: ["calc"] },
+            { id: "ch2-3-3", title: "离散程度指标：极差 R、离差、离差平方和、总体标准差 σ、无偏样本标准差 S、变异系数 Cv = S/x̄", tags: ["term", "calc"] },
+            { id: "ch2-3-4", title: "分布形态参数：偏度系数 g1（负偏<0 / 对称=0 / 正偏>0）与峰度系数 g2（尖峰>0 / 正态=0 / 平峰<0）", tags: ["term", "calc"] }
+          ]
+        }
+      ]
+    },
+    {
+      id: "ch3",
+      title: "第3章 空间数据的完备化",
+      children: [
+        {
+          id: "ch3-1", title: "空间数据缺值机理与处理方法", tags: ["term", "qa"],
+          children: [
+            { id: "ch3-1-1", title: "完全变量 vs 不完全变量（含 NULL 及 -999 等特殊缺失值编码）", tags: ["term"] },
+            { id: "ch3-1-2", title: "三种缺失机理：完全随机缺失(MCAR，无偏，t检验判别)｜随机缺失(MAR，条件随机)｜非随机缺失(MNAR，依赖自身值)", tags: ["term", "qa"] },
+            { id: "ch3-1-3", title: "删除法（删样本/删变量）与不作处理法（视作特殊类别 / 引入虚拟变量）", tags: ["qa"] },
+            { id: "ch3-1-4", title: "填补法：①替代（均值/众数、聚类同类均值、同类均值正态随机替代）②近似替代（就近补齐、K近邻）③模型预测（回归、极大似然EM）", tags: ["term", "qa"] }
+          ]
+        },
+        {
+          id: "ch3-2", title: "空间插值模型、分类与评价", tags: ["term", "qa", "calc"],
+          children: [
+            { id: "ch3-2-1", title: "基础确定性插值：最近邻法、算术平均法、反距离加权法(IDW：权重归一化计算、幂指数q影响、抹平峰谷局限)", tags: ["term", "qa", "calc"] },
+            { id: "ch3-2-2", title: "函数与统计插值：全局多项式最小二乘插值、最优插值（倒数/平方根/指数空间相关函数）、样条/高次曲面/RBF/EOF/克里格", tags: ["qa", "calc"] },
+            { id: "ch3-2-3", title: "五维归类：点/面插值｜整体/局部插值｜精确/拟合(近似)插值｜随机/确定插值｜渐变/突变插值", tags: ["term", "qa"] },
+            { id: "ch3-2-4", title: "六项评价标准：精确性、可视化、参数敏感性、耗时、存储要求、易实施性；交叉验证误差评估", tags: ["qa"] }
+          ]
+        }
+      ]
+    },
+    {
+      id: "ch4",
+      title: "第4章 空间数据的标准化",
+      children: [
+        {
+          id: "ch4-1", title: "空间尺度问题与理论基础", tags: ["term", "qa"],
+          children: [
+            { id: "ch4-1-1", title: "标准化动因：行政统计与自然单元边界不一致、多源分辨率格式差异、小基数人口率值误差", tags: ["qa"] },
+            { id: "ch4-1-2", title: "向上尺度转换（尺度扩展/Upscaling：聚集，精确→模糊，多用确定性方法）vs 向下尺度转换（尺度收缩/Downscaling：拆分，模糊→精确，多用随机性方法）", tags: ["term", "qa"] },
+            { id: "ch4-1-3", title: "三大理论基础：①层次理论（高层次慢速制约低层次，至少考虑核心及上下3相邻层次）②分形理论（几何自相似性 vs 统计自相关性，分形维数）③空间数据分析理论", tags: ["term", "qa"] }
+          ]
+        },
+        {
+          id: "ch4-2", title: "向上与向下尺度转换核心算法", tags: ["term", "qa", "calc"],
+          children: [
+            { id: "ch4-2-1", title: "向上尺度转换：①点与多边形叠加汇总（易现空多边形零值缺陷）②地统计半变异函数与克里格法（受变程限制）", tags: ["qa", "calc"] },
+            { id: "ch4-2-2", title: "简单面域加权法：区分广延量（按源区面积比累加）与强度量（按目标区面积比加权平均）；假设源区内均匀分布", tags: ["term", "qa", "calc"] },
+            { id: "ch4-2-3", title: "最大化保留法：基于地理学第一定律，格网邻域迭代平滑 + 保持源区属性总量恒定（质量守恒6步法）", tags: ["term", "qa"] },
+            { id: "ch4-2-4", title: "修正的面域加权法（辅助信息借力）：①控制区过渡模型 ②土地利用多元回归模型（非负排序约束 + EM相关性迭代修正）", tags: ["term", "qa", "calc"] }
+          ]
+        }
+      ]
+    },
+    {
+      id: "ch5",
+      title: "第5章 探索性空间数据分析（ESDA 五大专题）",
+      children: [
+        {
+          id: "ch5-1", title: "5.1 相关分析", tags: ["term", "qa", "calc"],
+          children: [
+            { id: "ch5-1-1", title: "函数关系 vs 相关关系；散点图三大判读用途（直/曲线、椭圆狭长/粗胖表密切度、象限表正负方向）", tags: ["term", "qa"] },
+            { id: "ch5-1-2", title: "Pearson简单线性相关系数（离差乘积和简算式，自由度 f = n - 2 临界值检验）", tags: ["term", "calc"] },
+            { id: "ch5-1-3", title: "Spearman秩相关系数（并列相同数值取平均秩次，按样本数 n 查表检验）", tags: ["term", "calc"] },
+            { id: "ch5-1-4", title: "多要素相关：一级与二级偏相关系数递推计算（t 检验）｜复相关系数连乘公式（取值[0,1]，F 检验）", tags: ["term", "calc"] }
+          ]
+        },
+        {
+          id: "ch5-2", title: "5.2 回归分析", tags: ["term", "qa", "calc"],
+          children: [
+            { id: "ch5-2-1", title: "回归与相关的区别联系；经典回归4大假设；OLS最小二乘参数估计", tags: ["term", "qa", "calc"] },
+            { id: "ch5-2-2", title: "平方和分解（ST = SR + SE）、判定系数 R²、三大抽样分布（χ² / t / F）与方差分析显著性检验", tags: ["term", "qa", "calc"] },
+            { id: "ch5-2-3", title: "置信预测区间（x0 越近均值 x̄ 越精确）与反问题控制区间（双侧与单侧控制不等式求解）", tags: ["term", "calc"] },
+            { id: "ch5-2-4", title: "6种非线性曲线（双曲线/幂/指数/负指数/对数/逆函数）线性化代换与还原；多元回归逐一剔除规则与逐步回归", tags: ["term", "qa", "calc"] }
+          ]
+        },
+        {
+          id: "ch5-3", title: "5.3 主成分分析（PCA）", tags: ["term", "qa", "calc"],
+          children: [
+            { id: "ch5-3-1", title: "降维浓缩原理与几何解释（坐标平移与正交旋转使首轴方差最大且各轴正交不相关）", tags: ["term", "qa"] },
+            { id: "ch5-3-2", title: "数学本质：第 k 主成分方差等于相关矩阵 R 的第 k 大特征根 λk，系数为单位特征向量 ek", tags: ["qa", "calc"] },
+            { id: "ch5-3-3", title: "10步标准流程：标准化 → 相关阵R → 特征根与贡献率（累计85%~95%）→ 主成分载荷 lij = √λi·eij → 因子命名与综合得分", tags: ["term", "qa", "calc"] }
+          ]
+        },
+        {
+          id: "ch5-4", title: "5.4 AHP层次分析决策", tags: ["term", "qa", "calc"],
+          children: [
+            { id: "ch5-4-1", title: "6步流程：明确问题 → 建层次结构（目标/准则/措施层）→ 1~9标度正互反判断矩阵 → 层次单排序 → 层次总排序 → 总一致性检验", tags: ["term", "qa"] },
+            { id: "ch5-4-2", title: "特征向量与 λmax 两种手算近似法：方根法（行乘积开n次方归一化）与和积法（列归一化后再行求和归一化）", tags: ["calc"] },
+            { id: "ch5-4-3", title: "一致性检验：CI = (λmax - n)/(n - 1)，CR = CI / RI < 0.10；主观随意性缺陷与专家集体会商改进", tags: ["term", "qa", "calc"] }
+          ]
+        },
+        {
+          id: "ch5-5", title: "5.5 ESDA工具与空间自相关分析", tags: ["term", "qa", "calc"],
+          children: [
+            { id: "ch5-5-1", title: "基础探索工具：直方图、正态/普通 QQplot 分位数图、Voronoi图；全局离群值 vs 局部离群值；三维全局趋势透视分析", tags: ["term", "qa"] },
+            { id: "ch5-5-2", title: "全局空间自相关：空间权重矩阵（邻接/距离）｜全局 Moran's I（[-1,1]）与全局 Geary's C（[0,2]，<1正相关，与I负相关）", tags: ["term", "qa", "calc"] },
+            { id: "ch5-5-3", title: "局部空间自相关：LISA（局部 Moran's Ii：识别HH/LL集聚与HL/LH异常）vs Getis-Ord Gi（直接区分高值热点 Hot Spot 与低值冷点 Cold Spot）", tags: ["term", "qa", "calc"] }
+          ]
+        }
+      ]
+    },
+    {
+      id: "ch6",
+      title: "第6章 空间点模式分析",
+      children: [
+        {
+          id: "ch6-1", title: "点模式基础与完全空间随机（CSR）", tags: ["term", "qa"],
+          children: [
+            { id: "ch6-1-1", title: "三种基本点分布模式：聚集分布、随机分布、均匀（规则）分布", tags: ["term"] },
+            { id: "ch6-1-2", title: "两类方法：基于密度方法（刻画一阶效应）vs 基于距离方法（刻画二阶效应）", tags: ["qa"] },
+            { id: "ch6-1-3", title: "完全空间随机模式（CSR，同质泊松过程：等概率+相互独立，无一阶/二阶效应）及 χ² / K-S / 蒙特卡罗检验", tags: ["term", "qa"] }
+          ]
+        },
+        {
+          id: "ch6-2", title: "基于密度的方法：样方计数法（QA）与核密度估计（KDE）", tags: ["term", "qa", "calc"],
+          children: [
+            { id: "ch6-2-1", title: "样方计数法：最优样方面积 Q = 2A/n（边长 √(2A/n)）；K-S累积频率检验；方差均值比 VMR = s²/x̄ 与分散性指数 χ²(m-1) 检验；丢失样方内点关系缺陷", tags: ["term", "qa", "calc"] },
+            { id: "ch6-2-2", title: "核密度估计（KDE）：四次多项式核与高斯核；核形式影响小而带宽 τ 极敏感；密集小稀疏大的自适应带宽；警戒区（缓冲区）消除边界截断边缘效应", tags: ["term", "qa", "calc"] }
+          ]
+        },
+        {
+          id: "ch6-3", title: "基于距离的方法：NNI、G函数与 Ripley's K函数", tags: ["term", "qa", "calc"],
+          children: [
+            { id: "ch6-3-1", title: "Clark-Evans 最邻近指数 NNI：R = d̄min / E(dmin) = 2d̄min√(n/A)（<1聚集，=1随机，>1均匀）及标准误 SEr 正态 Z 检验", tags: ["term", "calc"] },
+            { id: "ch6-3-2", title: "G函数 G(d)：最邻近距离累积频率曲线（短距陡升为聚集，先平缓后陡升为均匀）", tags: ["term", "qa", "calc"] },
+            { id: "ch6-3-3", title: "Ripley's K函数与 L(d) = √(K(d)/π) - d：突破最近邻单一尺度限制，在连续多空间尺度探测聚集(>0)或扩散(<0)", tags: ["term", "qa", "calc"] }
+          ]
+        }
+      ]
+    },
+    {
+      id: "ch7",
+      title: "第7章 空间插值（地统计与克里金）",
+      children: [
+        {
+          id: "ch7-1", title: "插值分类、地统计特点与四级平稳假设", tags: ["term", "qa"],
+          children: [
+            { id: "ch7-1-1", title: "分类体系：内插/外推｜全局/局部｜确定性/地统计（是否给误差方差）｜精确/非精确（是否过样点）｜空间相关性/空间异质性（三明治插值）", tags: ["term", "qa"] },
+            { id: "ch7-1-2", title: "地统计三大内容（变异函数、克里金估计、随机模拟）及两大特点（①样本空间相关性 ②一次性采样无重复）", tags: ["term", "qa"] },
+            { id: "ch7-1-3", title: "区域化变量（结构性+随机性）与四级平稳假设：严格平稳 → 二阶平稳（期望常数+协方差仅依赖h）→ 本征假设（增量期望0+增量方差2γ(h)）→ 准二阶平稳", tags: ["term", "qa"] }
+          ]
+        },
+        {
+          id: "ch7-2", title: "半变异函数结构分析与理论模型拟合", tags: ["term", "qa", "calc"],
+          children: [
+            { id: "ch7-2-1", title: "定义与对偶关系：γ(h) = C(0) - C(h)；实验半变异函数离散计算（含缺值网格直接跳过缺测点对规则）", tags: ["term", "calc"] },
+            { id: "ch7-2-2", title: "三大结构参数：块金值 C0（测量误差+小于采样间距微变异）｜基台值 C0+C（总变异，C为拱高）｜变程 a（空间相关最大作用范围）", tags: ["term", "qa"] },
+            { id: "ch7-2-3", title: "各向异性：几何各向异性（基台同、变程异，可线性坐标变换）vs 带状各向异性（基台异，不可简单线性变换）", tags: ["term", "qa"] },
+            { id: "ch7-2-4", title: "理论模型：有基台（纯块金、球状[a]、指数[有效变程3a]、高斯[有效变程√3a]、线性有基台）｜无基台（幂函数0<θ<2、线性无基台）｜球状模型二元回归拟合", tags: ["qa", "calc"] }
+          ]
+        },
+        {
+          id: "ch7-3", title: "克立格（Kriging）插值原理与家族模型", tags: ["term", "qa", "calc"],
+          children: [
+            { id: "ch7-3-1", title: "普通克立格推导：无偏性（∑λi = 1）+ 最优性（估计误差方差最小）→ 拉格朗日乘数法导出协方差/变异函数线性方程组及估计方差 σK²", tags: ["term", "calc"] },
+            { id: "ch7-3-2", title: "六种克里格对比：简单克里格(m已知)｜普通克里格(m未知常数)｜泛克里格(拟趋势面+残差克里格)｜协同克里格(次级变量助估主变量)｜指示克里格(0-1二值超阈值概率/抗特异值)｜析取克里格(非正态非线性)", tags: ["term", "qa"] }
+          ]
+        }
+      ]
+    },
+    {
+      id: "ch8",
+      title: "第8章 空间聚类",
+      children: [
+        {
+          id: "ch8-1", title: "聚类分类体系与距离/相似性函数", tags: ["term", "qa", "calc"],
+          children: [
+            { id: "ch8-1-1", title: "三大应用（预处理、独立分布探测、孤立点欺诈挖掘）与五类算法思路（划分法、层次法、密度法、网格法、模型法）", tags: ["qa"] },
+            { id: "ch8-1-2", title: "样本距离：明可夫斯基距离（r=1曼哈顿，r=2欧氏）｜二次型距离（加权欧氏）｜余弦距离（文本识别）｜二元特征系数（SMC/Jaccard/Rao）", tags: ["term", "calc"] },
+            { id: "ch8-1-3", title: "四种簇间（类间）距离：最短距离法（单链 MIN）、最长距离法（全链 MAX）、中心法、类平均法（组平均）", tags: ["term", "calc"] }
+          ]
+        },
+        {
+          id: "ch8-2", title: "划分、密度与层次四大核心聚类算法", tags: ["term", "qa", "calc"],
+          children: [
+            { id: "ch8-2-1", title: "K-means算法：迭代指派最近质心并更新均值；简单快速可伸缩，但需预设k、初值敏感、仅限球形簇、对噪声孤立点极敏感", tags: ["term", "qa", "calc"] },
+            { id: "ch8-2-2", title: "PAM算法（围绕中心点划分/K-medoids）：取真实中心样本抗孤立点；4种情况计算替换代价 Cjih，总代价 TCih < 0 则替换", tags: ["term", "qa", "calc"] },
+            { id: "ch8-2-3", title: "DBSCAN密度聚类：半径 r 与 MinPts 定义核心点、边界点、噪声点；k-距离图拐点选参；能发现任意形状簇并抗噪，但对变密度簇失效", tags: ["term", "qa"] },
+            { id: "ch8-2-4", title: "层次聚类：凝聚式 AGNES（自底向上）vs 分裂式 DIANA（自顶向下）；合并不可撤销且可伸缩性差；谱系树形图与冰柱图", tags: ["term", "qa", "calc"] }
+          ]
+        }
+      ]
+    },
+    {
+      id: "ch9",
+      title: "第9章 空间回归分析",
+      children: [
+        {
+          id: "ch9-1", title: "OLS七大缺陷与空间效应两大来源", tags: ["term", "qa"],
+          children: [
+            { id: "ch9-1-1", title: "传统OLS七大问题：遗漏变量、非线性、异常值、参数空间不稳定性、多重共线性(VIF检测)、异方差、残差空间自相关", tags: ["term", "qa"] },
+            { id: "ch9-1-2", title: "空间依赖性两成因：真实空间依赖性（要素流动/技术溢出真实交互 → SLM）vs 干扰空间依赖性（统计边界不匹配测量误差 → SEM）", tags: ["term", "qa"] },
+            { id: "ch9-1-3", title: "空间异质性：核心-外围差异导致回归关系参数随位置变化（空间非平稳性 → GWR）", tags: ["term", "qa"] }
+          ]
+        },
+        {
+          id: "ch9-2", title: "地理加权回归（GWR）与空间计量模型（SLM / SEM）", tags: ["term", "qa", "calc"],
+          children: [
+            { id: "ch9-2-1", title: "GWR局域变系数模型：加权最小二乘估计 β̂i = (X'WiX)⁻¹X'Wiy；阈值/反比(自身无穷大不宜直用)/Gauss/bi-square截尾权函数；留一交叉验证 CV 带宽寻优", tags: ["term", "qa", "calc"] },
+            { id: "ch9-2-2", title: "SLM（空间滞后/自回归模型 y = ρWy + Xβ + ε）vs SEM（空间误差/自相关模型 y = Xβ + ε, ε = λWε + μ）；内生性致OLS失效，须用 ML 或 GLS 估计", tags: ["term", "qa"] },
+            { id: "ch9-2-3", title: "空间权值矩阵体系：外生性、对角为0、行标准化；一阶 Rook(共边) vs Queen(共边+共顶点)、二阶邻近、距离矩阵、K-最近邻矩阵(解决面积悬殊飞地问题)、经济社会权重矩阵", tags: ["term", "qa", "calc"] }
+          ]
+        }
+      ]
+    },
+    {
+      id: "ch10",
+      title: "第10章 空间线模式分析（时空轨迹）",
+      children: [
+        {
+          id: "ch10-1", title: "时空轨迹挖掘流程与三种表达模型", tags: ["term", "qa"],
+          children: [
+            { id: "ch10-1-1", title: "挖掘4阶段：原始采集 → 数据预处理 → 语义扩充 → 挖掘与知识发现；关联规则（异中求同）vs 聚类（同中求异）", tags: ["term", "qa"] },
+            { id: "ch10-1-2", title: "三种重构表达：①全局回归模型（过简不重合）②局部插值模型（匀速直线 → 三维时空路径）③领域知识模型（最大速度/路网约束 → 时空棱镜与潜在活动区）", tags: ["term", "qa"] }
+          ]
+        },
+        {
+          id: "ch10-2", title: "轨迹聚类 6+1 类相似性度量与典型应用", tags: ["term", "qa", "calc"],
+          children: [
+            { id: "ch10-2-1", title: "1.时间全区间相似（轨迹欧氏距离、最小外包矩形MBR距离）→ 2.全区间变换相似（DTW动态时间弯曲距离：抗变速伸缩但对噪声敏感）", tags: ["term", "qa", "calc"] },
+            { id: "ch10-2-2", title: "3.多子区间相似（LCSS最长公共子序列距离：抗噪剔除异常段；编辑距离与EDR）→ 4.单子区间相似（子轨迹/时间聚焦/移动聚类）", tags: ["term", "qa", "calc"] },
+            { id: "ch10-2-3", title: "5.单点对应相似：历史最近距离（乐观度量）vs Fréchet人-狗最小绳长距离（悲观度量）", tags: ["term", "qa", "calc"] },
+            { id: "ch10-2-4", title: "6.无时间区间相似：单向距离 OWD（重空间形状忽略时序，双向平均对称化）与特征提取法；7.人机交互/模型/递增层次/图形编码法", tags: ["term", "qa", "calc"] },
+            { id: "ch10-2-5", title: "出租车应用：①快速寻客推荐（聚类找热点区 + 改进ARIMA预测客流 + 行驶与排队等客时间之和最小）②异常绕路检测（250m网格ID字符串匹配树）", tags: ["qa"] }
+          ]
+        }
+      ]
+    },
+    {
+      id: "ch11",
+      title: "第11章 空间分析软件",
+      children: [
+        {
+          id: "ch11-1", title: "两大学术流派与六大软件平台", tags: ["term", "qa"],
+          children: [
+            { id: "ch11-1-1", title: "软件流派：地质学流派（地统计连续数据，以Kriging为代表）vs 地理学流派（点与格/面数据，以空间相关性与异质性为核心）", tags: ["qa"] },
+            { id: "ch11-1-2", title: "GeoDa（Shapefile，ESDA Moran散点图、LISA与SLM/SEM回归）｜SaTScan（疾病扫描统计量：前瞻性分析 vs 回顾性分析）", tags: ["term", "qa"] },
+            { id: "ch11-1-3", title: "WinBUGS & GeoBUGS（贝叶斯 model 混合文档与空间条件自回归 CAR）｜CrimeStat（犯罪点事件7类分析与犯罪旅程）", tags: ["term", "qa"] },
+            { id: "ch11-1-4", title: "SSSI（空间抽样3阶段与三明治 Sandwich 空间抽样推断）｜R语言生态（sp, raster, spatstat, gstat, spdep, spgwr, spacetime）", tags: ["term", "qa"] }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+const STORAGE_KEY = "gis_spatial_analysis_tree_checked_v1";
+let checkedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+let collapsedSet = new Set(); // stores node ids collapsed in mindmap
+let currentView = "mindmap";
+let currentTag = "all";
+let searchQuery = "";
+
+function saveChecked() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...checkedSet]));
+  updateProgress();
+}
+
+function getAllLeafIds(node, arr = []) {
+  if (!node.children || node.children.length === 0) {
+    arr.push(node.id);
+  } else {
+    node.children.forEach(ch => getAllLeafIds(ch, arr));
+  }
+  return arr;
+}
+const ALL_LEAVES = getAllLeafIds(TREE_DATA);
+
+function updateProgress() {
+  const done = ALL_LEAVES.filter(id => checkedSet.has(id)).length;
+  const total = ALL_LEAVES.length;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById("progressText").textContent = `复习打卡进度：已掌握 ${done} / ${total} 个核心知识叶节点（${pct}%）`;
+  document.getElementById("progressFill").style.width = `${pct}%`;
+}
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function highlightText(text, q) {
+  const safe = escapeHtml(text);
+  if (!q) return safe;
+  const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+  return safe.replace(re, '<mark>$1</mark>');
+}
+
+function renderBadges(tags) {
+  if (!tags || !tags.length) return "";
+  const map = {
+    term: ['名词', 'badge-term'],
+    qa:   ['简答', 'badge-qa'],
+    calc: ['计算', 'badge-calc']
+  };
+  return tags.map(t => map[t] ? `<span class="badge ${map[t][1]}">${map[t][0]}</span>` : "").join("");
+}
+
+function nodeMatches(node, q, tag) {
+  const selfTagOk = (tag === "all") || (node.tags && node.tags.includes(tag));
+  const selfTextOk = !q || node.title.toLowerCase().includes(q.toLowerCase());
+  if (!node.children || node.children.length === 0) {
+    return selfTagOk && selfTextOk;
+  }
+  const anyChild = node.children.some(ch => nodeMatches(ch, q, tag));
+  return anyChild || (selfTagOk && selfTextOk && node.id !== "root");
+}
+
+function buildMindmapNode(node, level = 0) {
+  if (!nodeMatches(node, searchQuery, currentTag)) return "";
+  const hasChildren = node.children && node.children.length > 0;
+  const isCollapsed = collapsedSet.has(node.id) && !searchQuery;
+  const isDone = !hasChildren && checkedSet.has(node.id);
+  const cls = level === 0 ? "mm-root" : `mm-level-${Math.min(level, 4)}`;
+
+  let childrenHtml = "";
+  if (hasChildren) {
+    const items = node.children.map(ch => buildMindmapNode(ch, level + 1)).filter(Boolean).join("");
+    if (items) {
+      childrenHtml = `<ul class="mm-children ${isCollapsed ? 'collapsed' : ''}">${items}</ul>`;
+    }
+  }
+
+  const toggleBtn = hasChildren
+    ? `<span class="mm-toggle" title="点击展开/折叠">${isCollapsed ? '+' : '−'}</span>`
+    : `<span style="color:${isDone ? '#16a34a' : '#94a3b8'};font-weight:bold;">${isDone ? '✓' : '•'}</span>`;
+
+  return `
+    <li class="${cls}" data-id="${node.id}">
+      <div class="mm-node-row">
+        <div class="mm-card ${isDone ? 'done-card' : ''}" onclick="onMindmapCardClick('${node.id}', ${hasChildren})">
+          ${toggleBtn}
+          <span>${highlightText(node.title, searchQuery)}${renderBadges(node.tags)}</span>
+        </div>
+        ${childrenHtml}
+      </div>
+    </li>
+  `;
+}
+
+function buildOutlineList(nodes, level = 1) {
+  const items = nodes.filter(n => nodeMatches(n, searchQuery, currentTag)).map(n => {
+    const hasChildren = n.children && n.children.length > 0;
+    if (hasChildren) {
+      return `
+        <li class="ol-item">
+          <div class="ol-row">
+            <span style="color:#2563eb;font-weight:700;margin-top:1px;">▸</span>
+            <span class="ol-label ol-sec-title">${highlightText(n.title, searchQuery)}${renderBadges(n.tags)}</span>
+          </div>
+          ${buildOutlineList(n.children, level + 1)}
+        </li>
+      `;
+    } else {
+      const checked = checkedSet.has(n.id);
+      return `
+        <li class="ol-item">
+          <label class="ol-row">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('${n.id}', this.checked)" />
+            <span class="ol-label ${checked ? 'ol-done' : ''}">${highlightText(n.title, searchQuery)}${renderBadges(n.tags)}</span>
+          </label>
+        </li>
+      `;
+    }
+  }).join("");
+  return `<ul class="ol-list">${items}</ul>`;
+}
+
+function renderAll() {
+  const mmContainer = document.getElementById("mindmapView");
+  mmContainer.innerHTML = `<ul class="mm-tree">${buildMindmapNode(TREE_DATA, 0)}</ul>`;
+
+  const olContainer = document.getElementById("outlineView");
+  olContainer.innerHTML = TREE_DATA.children
+    .filter(ch => nodeMatches(ch, searchQuery, currentTag))
+    .map(chap => {
+      const chapLeaves = getAllLeafIds(chap);
+      const chapDone = chapLeaves.filter(id => checkedSet.has(id)).length;
+      const isCol = collapsedSet.has(chap.id) && !searchQuery;
+      return `
+        <section class="chap-box">
+          <div class="chap-header" onclick="toggleChapOutline('${chap.id}')">
+            <h2><span>${isCol ? '▶' : '▼'}</span> ${highlightText(chap.title, searchQuery)}</h2>
+            <span style="font-size:12px;color:#64748b;font-weight:600;">${chapDone}/${chapLeaves.length} 已掌握</span>
+          </div>
+          <div class="chap-body ${isCol ? 'collapsed' : ''}">
+            ${buildOutlineList(chap.children, 1)}
+          </div>
+        </section>
+      `;
+    }).join("");
+
+  updateProgress();
+}
+
+window.onMindmapCardClick = function(id, hasChildren) {
+  if (hasChildren) {
+    if (collapsedSet.has(id)) collapsedSet.delete(id);
+    else collapsedSet.add(id);
+  } else {
+    if (checkedSet.has(id)) checkedSet.delete(id);
+    else checkedSet.add(id);
+    saveChecked();
+  }
+  renderAll();
+};
+
+window.toggleChapOutline = function(id) {
+  if (collapsedSet.has(id)) collapsedSet.delete(id);
+  else collapsedSet.add(id);
+  renderAll();
+};
+
+window.toggleCheck = function(id, val) {
+  if (val) checkedSet.add(id);
+  else checkedSet.delete(id);
+  saveChecked();
+  renderAll();
+};
+
+document.getElementById("searchInput").addEventListener("input", e => {
+  searchQuery = e.target.value.trim();
+  renderAll();
+});
+
+document.getElementById("viewSwitch").addEventListener("click", e => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  currentView = btn.dataset.view;
+  document.querySelectorAll("#viewSwitch button").forEach(b => b.classList.toggle("active", b === btn));
+  document.getElementById("mindmapView").classList.toggle("hidden-view", currentView !== "mindmap");
+  document.getElementById("outlineView").classList.toggle("hidden-view", currentView !== "outline");
+});
+
+document.getElementById("typeFilter").addEventListener("click", e => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  currentTag = btn.dataset.tag;
+  document.querySelectorAll("#typeFilter button").forEach(b => b.classList.toggle("active", b === btn));
+  renderAll();
+});
+
+document.getElementById("btnExpandAll").addEventListener("click", () => {
+  collapsedSet.clear();
+  renderAll();
+});
+
+document.getElementById("btnCollapseChap").addEventListener("click", () => {
+  collapsedSet.clear();
+  TREE_DATA.children.forEach(ch => {
+    if (currentView === "outline") {
+      collapsedSet.add(ch.id);
+    } else {
+      (ch.children || []).forEach(sec => collapsedSet.add(sec.id));
+    }
+  });
+  renderAll();
+});
+
+document.getElementById("btnResetCheck").addEventListener("click", () => {
+  if (confirm("确定要清空当前保存的复习打卡勾选记录吗？")) {
+    checkedSet.clear();
+    saveChecked();
+    renderAll();
+  }
+});
+
+// Default: keep mindmap expanded to section level on initial load so user sees full structure cleanly
+renderAll();
+
+// 窄屏默认切到「分章大纲树」，避免横向知识树首屏大面积留白
+if (window.innerWidth <= 700) {
+  const outlineBtn = document.querySelector('#viewSwitch button[data-view="outline"]');
+  if (outlineBtn) outlineBtn.click();
+}
+</script>
+</body>
+</html>

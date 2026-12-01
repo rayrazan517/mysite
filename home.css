@@ -224,6 +224,10 @@ body {
   --accent: 170, 210, 255;
 }
 
+.card--gis {
+  --accent: 130, 215, 180;
+}
+
 .card--active .card__icon {
   color: rgb(var(--accent));
   filter: drop-shadow(0 0 8px rgba(var(--accent), 0.45));
